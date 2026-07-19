@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { NavBar, Empty } from 'antd-mobile';
+import { NavBar } from 'antd-mobile';
 import { RightOutline } from 'antd-mobile-icons';
 import { useAssetStore } from '../../store/useAssetStore';
 

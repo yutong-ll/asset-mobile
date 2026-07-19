@@ -140,7 +140,7 @@ export const useAssetStore = create<AssetStore>()(
 
       // 保存所有编辑变更
       saveAllChanges: () => {
-        const { editingChanges, preEditBalances, accounts } = get();
+        const { editingChanges, accounts } = get();
         const newAccounts = accounts.map((acc) => {
           const newBalance = editingChanges.get(acc.id);
           if (newBalance !== undefined && newBalance !== acc.balance) {

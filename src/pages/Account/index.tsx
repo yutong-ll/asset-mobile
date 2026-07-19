@@ -114,7 +114,7 @@ const AccountPage = () => {
   const calculateChanges = () => {
     let totalIncome = 0;
     let totalExpense = 0;
-    const changes = [];
+    const changes: any[] = [];
 
     accounts.forEach((acc) => {
       const beforeBalance = editingBalances.get(acc.id) ?? acc.balance;

@@ -9,7 +9,7 @@ interface CalculatorProps {
 
 type OperationMode = 'income' | 'expense';
 
-const Calculator = ({ currentBalance, onConfirm, onClose }: CalculatorProps) => {
+const Calculator = ({ currentBalance, onConfirm}: CalculatorProps) => {
   const [expression, setExpression] = useState('0');
   const [isResult, setIsResult] = useState(false);
   const [mode, setMode] = useState<OperationMode>('expense');

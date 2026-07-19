@@ -1,6 +1,6 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { TabBar, SafeArea } from 'antd-mobile';
-import { MoreOutline, HeartOutline } from 'antd-mobile-icons';
+import {  HeartOutline } from 'antd-mobile-icons';
 
 const Layout = () => {
   const navigate = useNavigate();
