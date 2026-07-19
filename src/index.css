@@ -1,113 +1,64 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* 温暖渐变风配色方案 */
+  --text: #6b5b4f;
+  --text-h: #3d3229;
+  --text-light: #9a8b7d;
+  --bg: #fdf9f6;
+  --bg-secondary: #faf5f0;
+  --border: #f0e6dc;
+  --card-bg: #ffffff;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* 温暖主色调 - 珊瑚橙 */
+  --primary: #ff8a65;
+  --primary-light: #ffab91;
+  --primary-dark: #f57c4e;
+  --primary-bg: rgba(255, 138, 101, 0.1);
+  --primary-bg-light: rgba(255, 138, 101, 0.15);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  /* 收入/支出色 */
+  --income: #4caf7a;
+  --income-light: #81c784;
+  --expense: #e57373;
+  --expense-light: #ef9a9a;
+
+  /* 渐变色 */
+  --gradient-warm: linear-gradient(135deg, #ff8a65 0%, #ffb74d 100%);
+  --gradient-soft: linear-gradient(135deg, #fff5f0 0%, #fff8f5 100%);
+  --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 8px rgba(139, 90, 43, 0.08);
+  --shadow-md: 0 4px 16px rgba(139, 90, 43, 0.12);
+  --shadow-lg: 0 8px 32px rgba(139, 90, 43, 0.16);
+
+  /* 圆角 */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* 卡片背景色 - 柔和渐变色 */
+  --card-blue: linear-gradient(145deg, #e3f2fd 0%, #bbdefb 100%);
+  --card-orange: linear-gradient(145deg, #fff3e0 0%, #ffe0b2 100%);
+  --card-green: linear-gradient(145deg, #e8f5e9 0%, #c8e6c9 100%);
+  --card-yellow: linear-gradient(145deg, #fffde7 0%, #fff9c4 100%);
+  --card-pink: linear-gradient(145deg, #fce4ec 0%, #f8bbd9 100%);
+  --card-purple: linear-gradient(145deg, #f3e5f5 0%, #e1bee7 100%);
+  --card-cyan: linear-gradient(145deg, #e0f7fa 0%, #b2ebf2 100%);
+  --card-gray: linear-gradient(145deg, #f5f5f5 0%, #eeeeee 100%);
+
+  --sans: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --heading: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  font: 16px/1.6 var(--sans);
+  letter-spacing: 0.3px;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
 
 @import "tailwindcss";
@@ -117,7 +68,103 @@ html, body, #root {
   padding: 0;
   height: 100vh;
   width: 100vw;
-  overflow: hidden; /* 禁止滚动 移动端避免全局滚动条*/
-  /* 移动端交互专属属性。将用户点击元素时浏览器默认添加的半透明灰色/蓝色高亮背景设为透明，提升原生体验感。 */
+  overflow: hidden;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* 全局滚动条美化 */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 138, 101, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 138, 101, 0.5);
+}
+
+/* 温暖背景渐变 */
+.warm-bg {
+  background: linear-gradient(180deg, #fdf9f6 0%, #faf5f0 50%, #fff5f0 100%);
+}
+
+/* 卡片渐变背景 */
+.bg-gradient-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%);
+  backdrop-filter: blur(10px);
+}
+
+/* 卡片颜色工具类 */
+.bg-card-blue { background: var(--card-blue); }
+.bg-card-orange { background: var(--card-orange); }
+.bg-card-green { background: var(--card-green); }
+.bg-card-yellow { background: var(--card-yellow); }
+.bg-card-pink { background: var(--card-pink); }
+.bg-card-purple { background: var(--card-purple); }
+.bg-card-cyan { background: var(--card-cyan); }
+.bg-card-gray { background: var(--card-gray); }
+
+/* 温暖按钮渐变 */
+.btn-gradient {
+  background: var(--gradient-warm);
+  border: none;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 138, 101, 0.35);
+}
+
+.btn-gradient:active {
+  transform: translateY(0);
+}
+
+/* 安全区域适配 */
+.safe-area-inset-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* antd-mobile 组件定制 */
+.adm-modal {
+  --adm-color-primary: var(--primary) !important;
+}
+
+.adm-button {
+  --border-radius: var(--radius-sm) !important;
+}
+
+.adm-tab-bar {
+  --adm-tab-bar-border-top: 1px solid var(--border) !important;
+}
+
+.adm-nav-bar {
+  --adm-nav-bar-background: var(--bg) !important;
+}
+
+/* 收入/支出文字色 */
+.text-income {
+  color: var(--income);
+}
+
+.text-expense {
+  color: var(--expense);
+}
+
+/* 背景色类 */
+.bg-income {
+  background-color: var(--income);
+}
+
+.bg-expense {
+  background-color: var(--expense);
 }

@@ -1,38 +1,38 @@
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { TabBar, SafeArea } from 'antd-mobile';
-import { AppOutline, UnorderedListOutline } from 'antd-mobile-icons';
+import { MoreOutline, HeartOutline } from 'antd-mobile-icons';
 
 const Layout = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { pathname } = location; // 获取当前路由路径
+  const { pathname } = location;
 
   const tabs = [
-    { key: '/stat', title: '资产统计', icon: <AppOutline /> },
-    { key: '/account', title: '账户管理', icon: <UnorderedListOutline /> },
+    { key: '/account', title: '资产', icon: <HeartOutline /> },
+    { key: '/stat', title: '统计', icon: <HeartOutline /> },
   ];
 
-  // 路由切换处理函数
   const setRouteActive = (value: string) => {
     navigate(value);
   };
 
   return (
-    <div className="flex flex-col h-screen w-screen">
-      {/* 顶部主内容区域：利用 flex-1 撑满剩余空间，超出自动滚动 */}
-      <main className="flex-1 overflow-y-auto">
+    <div className="flex flex-col h-full warm-bg">
+      <main className="flex-1 overflow-hidden">
         <Outlet />
       </main>
 
-      {/* 底部导航区域：包含 TabBar 和 底部安全区适配 */}
-      <div className="bg-white border-t">
+      <div className="flex-shrink-0 bg-white/95 backdrop-blur-lg border-t shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
         <TabBar activeKey={pathname} onChange={setRouteActive}>
-          {tabs.map(item => (
-            <TabBar.Item key={item.key} icon={item.icon} title={item.title} />
+          {tabs.map((item) => (
+            <TabBar.Item
+              key={item.key}
+              icon={item.icon}
+              title={item.title}
+            />
           ))}
         </TabBar>
-        {/* SafeArea 是 antd-mobile 提供的成熟方案，专门防 iPhone 底部小黑条遮挡 */}
-        <SafeArea position='bottom' />
+        <SafeArea position="bottom" />
       </div>
     </div>
   );
